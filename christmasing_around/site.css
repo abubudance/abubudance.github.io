@@ -1,0 +1,38 @@
+@font-face {
+  font-family: Inter;
+  src: url(/assets/fonts/inter-regular.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url(/assets/fonts/inter-bold.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  color: #17334c;
+  background: #edf7ff;
+  font: 100% Inter, system-ui, sans-serif;
+  line-height: 1.65;
+}
+body { margin: 0; }
+a { color: #075797; text-underline-offset: .17em; }
+a:focus-visible { outline: .18rem solid #aa3d1e; outline-offset: .25rem; }
+header, main, footer { width: min(48rem, calc(100% - 2rem)); margin-inline: auto; }
+header, footer { padding-block: 1.1rem; }
+nav { display: flex; flex-wrap: wrap; gap: .55rem 1.25rem; }
+main {
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #c9deed;
+  border-radius: 1rem;
+  padding: clamp(1.2rem, 5vw, 3rem);
+}
+h1, h2 { line-height: 1.2; color: #132d45; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); margin: 0 0 1rem; }
+h2 { font-size: 1.25rem; margin-top: 1.8rem; }
+p, ul { margin-block: .7rem; }
+ul { padding-inline-start: 1.4rem; }
+.game-logo { display: block; width: min(23rem, 100%); height: auto; margin: 0 0 1.5rem; }
+.date { color: #495e6f; }
