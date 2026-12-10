@@ -581,6 +581,21 @@ body.cursor-ready .custom-cursor { display: block; }
 .carousel-control--previous { left: calc(-80 * var(--u)); }
 .carousel-control--next { right: calc(-80 * var(--u)); }
 .site-footer { position: relative; }
+.footer-privacy {
+  position: absolute;
+  bottom: clamp(10px, 1vw, 22px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #14372b;
+  color: #fff;
+  font: 500 13px/1.25 system-ui, sans-serif;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+.footer-privacy:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .footer-reindeer { position: absolute; bottom: 0; width: calc(140 * var(--u)); height: calc(140 * var(--u)); object-fit: contain; pointer-events: none; }
 .footer-reindeer--left { left: calc(16 * var(--u)); }
 .footer-reindeer--right { right: calc(16 * var(--u)); transform: scaleX(-1); }

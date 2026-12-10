@@ -150,7 +150,7 @@
       name: 'Christmasing Around', title: 'Christmasing Around',
       banner: 'assets/christmasing_around.svg',
       tags: ['Party chaos', 'Christmas', 'Coming soon'],
-      description: 'Christmasing Around is a chaotic online party game about making Christmas as messy and magical as possible. Play with your friends, cause some holiday havoc, and spread joy... or at least try to. Very fren slop!',
+      description: 'Christmasing Around is a chaotic online party game about making Christmas as messy and magical as possible. Play with your friends, cause some holiday havoc, and spread joy... or at least try to. Very fren slop! Connect YouTube to let viewers join in-game events through live chat.',
       buttons: [
         { label: 'Wishlist on Steam', url: 'https://store.steampowered.com/app/5433450/Christmasing_Around/', theme: 'steam', external: true },
         { label: 'Youtube', url: 'https://www.youtube.com/results?search_query=Christmasing+Around+Abubu+Dance', theme: 'youtube', external: true }
