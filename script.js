@@ -149,11 +149,11 @@
     {
       name: 'Christmasing Around', title: 'Christmasing Around',
       banner: 'assets/christmasing_around.svg',
-      tags: ['Party chaos', 'Christmas', 'Coming soon'],
+      tags: ['Party chaos', 'Christmas', 'Released'],
       description: 'Christmasing Around is a chaotic online party game about making Christmas as messy and magical as possible. Play with your friends, cause some holiday havoc, and spread joy... or at least try to. Very fren slop! Connect YouTube to let viewers join in-game events through live chat.',
       buttons: [
-        { label: 'Wishlist on Steam', url: 'https://store.steampowered.com/app/5433450/Christmasing_Around/', theme: 'steam', external: true },
-        { label: 'Youtube', url: 'https://www.youtube.com/results?search_query=Christmasing+Around+Abubu+Dance', theme: 'youtube', external: true }
+        { label: 'Buy Now!', url: 'https://store.steampowered.com/app/5433450/Christmasing_Around/', theme: 'steam', external: true },
+        { label: 'Watch Trailer', url: 'https://www.youtube.com/watch?v=l_CzmQrvKho', theme: 'youtube', trailer: true }
       ]
     },
     {
@@ -277,7 +277,7 @@
     } catch { return null; }
   };
   const renderGameVideo = game => {
-    const id = (game.buttons || []).map(button => youtubeVideoId(button.url)).find(Boolean);
+    const id = (game.buttons || []).filter(button => !button.trailer).map(button => youtubeVideoId(button.url)).find(Boolean);
     if (!id) {
       gameVideo.replaceChildren();
       gameVideo.hidden = true;
@@ -317,6 +317,11 @@
       const theme = buttonThemes.has(requestedTheme) ? requestedTheme : inferredTheme;
       link.className = `game-action game-action--${theme}`;
       link.href = button.url;
+      if (button.label === 'Buy Now!') link.classList.add('game-action--buy');
+      if (button.trailer) {
+        link.dataset.trailer = '';
+        link.setAttribute('aria-haspopup', 'dialog');
+      }
       link.textContent = t(button.label);
       if (theme === 'steam') {
         const icon = document.createElement('img');
@@ -779,40 +784,29 @@
   requestAnimationFrame(() => carousel.classList.add('is-ready'));
   resizeTrail();
   addEventListener('resize', resizeTrail, { passive: true });
-  const newsletterDialog = document.querySelector('.newsletter-dialog');
-  const newsletterFrame = document.querySelector('.newsletter-response-frame');
-  const newsletterClose = document.querySelector('.newsletter-dialog__close');
-  const newsletterSuccessMessage = document.querySelector('#newsletter-dialog-message');
-  const newsletterErrorMessage = document.querySelector('#newsletter-dialog-error');
-  let newsletterSubmissionPending = false;
-  let newsletterResponseTimeout;
-  const finishNewsletterSubmission = success => {
-    if (!newsletterSubmissionPending) return;
-    newsletterSubmissionPending = false;
-    clearTimeout(newsletterResponseTimeout);
-    document.querySelectorAll('.newsletter-form button[type="submit"]').forEach(button => button.disabled = false);
-    document.querySelectorAll('.newsletter.is-submitting').forEach(newsletter => newsletter.classList.remove('is-submitting'));
-    newsletterSuccessMessage.hidden = !success;
-    newsletterErrorMessage.hidden = success;
-    newsletterDialog.showModal();
-  };
-  document.querySelectorAll('.newsletter-form').forEach(form => {
-    form.addEventListener('submit', () => {
-      newsletterSubmissionPending = true;
-      const submitButton = form.querySelector('button[type="submit"]');
-      submitButton.disabled = true;
-      form.closest('.newsletter').classList.add('is-submitting');
-      clearTimeout(newsletterResponseTimeout);
-      newsletterResponseTimeout = setTimeout(() => finishNewsletterSubmission(false), 15000);
-    });
+  const trailer = document.querySelector('.trailer');
+  const closeTrailer = trailer.querySelector('button');
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-trailer]');
+    if (!trigger || trailer.open) return;
+    event.preventDefault();
+    const player = document.createElement('iframe');
+    player.title = 'Christmasing Around · ' + trigger.textContent.trim();
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.src = 'https://www.youtube-nocookie.com/embed/l_CzmQrvKho?autoplay=1&playsinline=1';
+    trailer.append(player);
+    trailer.showModal();
+    closeTrailer.focus();
+    trailer.addEventListener('close', () => {
+      player.remove();
+      trigger.focus({ preventScroll: true });
+    }, { once: true });
   });
-  newsletterFrame.addEventListener('load', () => {
-    finishNewsletterSubmission(true);
-  });
-  newsletterFrame.addEventListener('error', () => finishNewsletterSubmission(false));
-  newsletterClose.addEventListener('click', () => newsletterDialog.close());
-  newsletterDialog.addEventListener('click', event => {
-    if (event.target === newsletterDialog) newsletterDialog.close();
+  closeTrailer.addEventListener('click', () => trailer.close());
+  trailer.addEventListener('click', event => {
+    if (event.target === trailer) trailer.close();
   });
   startScene();
 })();
